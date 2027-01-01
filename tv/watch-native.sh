@@ -91,7 +91,7 @@ handle_target() (
     echo "Injecting native hook into $target"
     : > "$RUNTIME/magic-pointer-native-module.log"
     result=0
-    timeout -t 30 -s KILL "$PAYLOAD/ezinject" \
+    timeout -s KILL 30 "$PAYLOAD/ezinject" \
         -l "$RUNTIME/magic-pointer-native-module.log" \
         "$pid" "$PAYLOAD/libmagicpointer.so" 0 \
         > "$RUNTIME/magic-pointer-native-injector.log" 2>&1 || result=$?
